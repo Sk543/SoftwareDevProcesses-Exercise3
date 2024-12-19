@@ -18,13 +18,38 @@ namespace ADSPortEx3
         // an array as you work your way towards a viable solution.
 
         //The delivered solution cannot exceed a weight limit of 100KG, make sure you are keeping track of this
-               
+
 
         // - Adam.M 
 
+        // List to store items
+        public static List<Item> Items = new List<Item>();
+
+        // Add a new item to the list
+        public static void AddItem(Item item)
+        {
+            Items.Add(item);
+        }
+
+        // Greedy algorithm for optimized loading
         public static List<Item> GetGreedyManifesto(List<Item> items, double limit)
         {
-            throw new NotImplementedException();
+            // Sort items by value-to-weight ratio
+            items.Sort();
+
+            List<Item> result = new List<Item>();
+            double currentWeight = 0;
+
+            foreach (Item item in items)
+            {
+                if (currentWeight + item.Weight <= limit)
+                {
+                    result.Add(item);
+                    currentWeight += item.Weight;
+                }
+            }
+
+            return result;
         }
 
     }
