@@ -25,27 +25,22 @@ namespace ADSPortEx3
 
     class SortUtils
     {
-
-        static public void InsertSort(int[] a)
+        // Generic insertion sort implementation
+        public static void InsertSortGen<T>(T[] a) where T : IComparable
         {
             for (int i = 1; i < a.Length; i++)
             {
-                int value = a[i];
+                T value = a[i];
                 int j = i;
 
-                for (; j > 0 && value < a[j - 1]; j--)
+                // Use CompareTo to compare elements
+                while (j > 0 && value.CompareTo(a[j - 1]) < 0)
                 {
                     a[j] = a[j - 1];
+                    j--;
                 }
                 a[j] = value;
             }
         }
-
-        static public void InsertSortGen<T>(T[] a) where T : IComparable
-        {
-            throw new NotImplementedException();
-        }
-
-
     }
 }
