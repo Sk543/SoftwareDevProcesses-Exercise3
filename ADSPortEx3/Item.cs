@@ -12,39 +12,33 @@ namespace ADSPortEx3
 
     //Use slides from Week 8A regarding the knapsack algorithm example to aid with implementation
 
-    class Item : IComparable
+    public class Item : IComparable
     {
-        public Item(string name, int value, int weight)
+        // Properties of the Item class
+        public string Name { get; set; }
+        public int Value { get; set; }
+        public double Weight { get; set; }
+
+        // Calculate value-to-weight ratio
+        public double ValRatio => Value / Weight;
+
+        // Constructor to initialize an item
+        public Item(string name, int value, double weight)
         {
-            throw new NotImplementedException();
+            Name = name;
+            Value = value;
+            Weight = weight;
         }
 
-        public string Name
-        {
-            get { throw new NotImplementedException(); }
-            set { throw new NotImplementedException(); }
-        }
-
-        public int Value
-        {
-            get { throw new NotImplementedException(); }
-            set { throw new NotImplementedException(); }
-        }
-
-        public double Weight
-        {
-            get { throw new NotImplementedException(); }
-            set { throw new NotImplementedException(); }
-        }
-
-        public double ValRatio
-        {
-            get { throw new NotImplementedException(); }
-        }
-
+        // Compare items based on value-to-weight ratio
         public int CompareTo(object obj)
         {
-            throw new NotImplementedException();
+            if (obj == null) return 1;
+            if (obj is Item other)
+            {
+                return other.ValRatio.CompareTo(ValRatio);
+            }
+            throw new ArgumentException("Object is not an Item");
         }
     }
 }
