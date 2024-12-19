@@ -18,98 +18,67 @@ namespace ADSPortEx3
         // answers for full marks...
 
 
-        public void ExampleQuestion()
-        {
-            //F.C
-            Console.WriteLine("Enter a number 1:");          // 1
-            int num1 = Int32.Parse(Console.ReadLine());      // 1
-
-            Console.WriteLine("Enter a number 2:");          // 1
-            int num2 = Int32.Parse(Console.ReadLine());      // 1
-
-            for (int i = 1; i <= num2; i++)                  // n + 1
-            {
-                Console.WriteLine(num1.ToString() + " X "
-                    + i.ToString() + " = " + (num1 * i));   // n
-            }
-
-            Console.WriteLine("End of program...");         // 1
-
-            Console.ReadLine();                             // 1
 
 
-            //Working out
-
-            // 7 + 2n - All F.Cs added together
-            // 2n     - Constants removed
-            // n      - Coefficients removed
-            // O(n)   - Final answer
-        }
-
+        // Big O analysis for QuestionOne
         public void QuestionOne()
         {
+            // user inputs dimensions of the inventory
             Console.WriteLine("Inventory initialisation");
 
             Console.WriteLine("Define X dimension size: ");
-
             int x = Int32.Parse(Console.ReadLine());
 
             Console.WriteLine("Define Y dimension size: ");
-
             int y = Int32.Parse(Console.ReadLine());
 
-
+            // Create a 2D inventory array
             Item[,] inventory = new Item[x, y];
 
             Console.WriteLine("Now loading inventory");
 
+            // populate the inventory with items
             for (int i = 0; i < x; i++)
             {
-
                 Console.WriteLine("Starting on row " + (i + 1));
-
                 for (int j = 0; j < y; j++)
                 {
                     Console.WriteLine("Current Coords. " + i + " , " + j);
 
-                    //TODO, load item from LoadItem() function here, finish this already Steve you **** - Dave
-
+                    // create a new item and add it to the inventory
                     Item test = new Item((i + " , " + j), 1, 1);
-
                     inventory[i, j] = test;
                     Console.WriteLine("Added " + test.Name + " at Coords.");
-
                 }
             }
 
             Console.WriteLine("Inventory finished loading.");
             Console.WriteLine("Happy travels!");
-
             Console.ReadLine();
         }
 
+        // Big O analysis: O(x * y)
+
+        // Big O analysis for QuestionTwo
         public void QuestionTwo()
         {
             Console.WriteLine("How many items to analyse?: ");
-
             int n = Int32.Parse(Console.ReadLine());
 
             Item[] items = new Item[n];
 
-            //TODO LoadItemManifesto(), yeah well I hardly see you pulling your finger out of your **** Dave - Steve
-
+            // process each item in the array
             for (int i = 0; i < (n - 1); i++)
             {
                 Item current = items[i];
                 Console.WriteLine("Displaying value of: " + current.Name);
                 Console.Write(current.Value);
-
             }
 
             Console.WriteLine("Items analysed");
-
             Console.ReadLine();
         }
 
+        // Big O analysis: O(n)
     }
 }
